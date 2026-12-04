@@ -34,10 +34,12 @@ class Handler extends AbstractProcessingHandler
     /**
      * Writes the record down to the log of the implementing handler.
      *
-     * @param  array  $record
+     * Untyped so it works with Monolog 2 (array) and Monolog 3 (LogRecord, which can be read like an array).
+     *
+     * @param  array|\Monolog\LogRecord  $record
      * @return void
      */
-    protected function write(array $record): void
+    protected function write($record): void
     {
         $content = $record['formatted'];
         $content['StreamName'] = $this->stream;

@@ -224,11 +224,31 @@ class MonologKinesisTest extends TestCase
 
         logger()->warning('Something went wrong.');
     }
+
+    /** @define-env withoutDefaultCredentials */
+    public function test_batches_of_records_are_pushed_to_kinesis_in_one_call()
+    {
+        $this->mockKinesis()->shouldReceive('putRecords')->once()->with(m::on(function ($argument) {
+            $messages = collect($argument['Records'])->map(function ($record) {
+                return json_decode($record['Data'], true)['message'];
+            })->all();
+
+            return $argument['StreamName'] === 'logging'
+                && $messages === ['First message', 'Second message'];
+        }));
+
+        $kinesisHandler = collect(logger()->channel('some_channel')->getHandlers())->first();
+        $logger = new \Monolog\Logger('kinesis', [new \Monolog\Handler\BufferHandler($kinesisHandler)]);
+
+        $logger->info('First message');
+        $logger->info('Second message');
+        $logger->close();
+    }
 }
 
 class DummyCustomFormatter implements \Monolog\Formatter\FormatterInterface
 {
-    public function format(array $record)
+    public function format($record)
     {
         return [
             'Data' => ['custom_message' => $record['message']],
