@@ -16,7 +16,7 @@ Require the package with composer:
 composer require pod-point/laravel-monolog-kinesis
 ```
 
-For Laravel < 6.0 you can use `pod-point/laravel-monolog-kinesis:^2.0`.
+For Laravel < 6.0 you can use `pod-point/laravel-monolog-kinesis:^2.0`. Version 4.1 and later support Laravel 6 to 10, with Monolog 2 or 3.
 
 ### Setting up the AWS Kinesis service
 
@@ -147,7 +147,8 @@ use Monolog\Formatter\NormalizerFormatter;
 
 class SimplerCustomFormatter extends NormalizerFormatter
 {
-    public function format(array $record) // here you can customize the formatting
+    // Monolog 2 passes an array, Monolog 3 a LogRecord: type it as `array` or `\Monolog\LogRecord` to suit
+    public function format($record) // here you can customize the formatting
     {
         return [
             'Data' => [

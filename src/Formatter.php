@@ -13,10 +13,12 @@ class Formatter extends NormalizerFormatter
     /**
      * Formats a log record.
      *
-     * @param  array  $record  A record to format
+     * Untyped so it works with Monolog 2 (array) and Monolog 3 (LogRecord, which can be read like an array).
+     *
+     * @param  array|\Monolog\LogRecord  $record  A record to format
      * @return mixed The formatted record
      */
-    public function format(array $record)
+    public function format($record)
     {
         $record = parent::format($record);
 
