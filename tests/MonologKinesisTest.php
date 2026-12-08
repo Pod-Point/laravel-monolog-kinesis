@@ -87,7 +87,7 @@ class MonologKinesisTest extends TestCase
     /**
      * @return array
      */
-    public function loggerLevelTestProvider(): array
+    public static function loggerLevelTestProvider(): array
     {
         return [
             ['debug'],
