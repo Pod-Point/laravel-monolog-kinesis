@@ -16,7 +16,7 @@ Require the package with composer:
 composer require pod-point/laravel-monolog-kinesis
 ```
 
-For Laravel < 6.0 you can use `pod-point/laravel-monolog-kinesis:^2.0`. Version 4.1 and later support Laravel 6 to 10, with Monolog 2 or 3.
+For Laravel < 6.0 you can use `pod-point/laravel-monolog-kinesis:^2.0`. Version 4.1 and later support Laravel 6 to 10, with Monolog 2 or 3; version 4.2 and later also support Laravel 11 and 12.
 
 ### Setting up the AWS Kinesis service
 
