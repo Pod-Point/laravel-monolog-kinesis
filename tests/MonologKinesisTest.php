@@ -4,12 +4,14 @@ namespace PodPoint\MonologKinesis\Tests;
 
 use Illuminate\Support\Arr;
 use Mockery as m;
+use Orchestra\Testbench\Attributes\DefineEnvironment;
 
 class MonologKinesisTest extends TestCase
 {
     use InteractsWithKinesis;
 
     /** @define-env withDefaultCredentials */
+    #[DefineEnvironment('withDefaultCredentials')]
     public function test_aws_credentials_can_be_configured_at_the_service_level()
     {
         $kinesisHandler = collect(logger()->channel('some_channel')->getHandlers())->first();
@@ -29,6 +31,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_aws_credentials_can_be_completely_optional()
     {
         $kinesisHandler = collect(logger()->channel('some_channel')->getHandlers())->first();
@@ -44,6 +47,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withNullDefaultCredentials */
+    #[DefineEnvironment('withNullDefaultCredentials')]
     public function test_aws_credentials_can_be_null()
     {
         $kinesisHandler = collect(logger()->channel('some_channel')->getHandlers())->first();
@@ -59,6 +63,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withDefaultCredentials */
+    #[DefineEnvironment('withDefaultCredentials')]
     public function test_aws_credentials_can_be_configured_at_the_channel_level_overriding_default_credentials()
     {
         $this->mockKinesisWith(function ($mock) {
@@ -105,6 +110,7 @@ class MonologKinesisTest extends TestCase
      * @dataProvider loggerLevelTestProvider
      * @define-env withoutDefaultCredentials
      */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_standard_log_levels_are_supported($logLevel)
     {
         $this->mockKinesis()
@@ -120,6 +126,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_driver_does_not_log_below_default_log_level()
     {
         config()->set('logging.channels.some_channel.level', 'warning');
@@ -131,6 +138,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_driver_does_log_greater_than_or_equal_to_default_log_level()
     {
         config()->set('logging.channels.some_channel.level', 'warning');
@@ -142,6 +150,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_data_pushed_to_kinesis_is_properly_formatted_using_the_default_formatter()
     {
         $this->mockKinesis()->shouldReceive('putRecord')->once()->with(m::on(function ($argument) {
@@ -163,6 +172,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_data_pushed_to_kinesis_can_be_formatted_using_a_custom_formatter()
     {
         $this->mockKinesis()->shouldReceive('putRecord')->once()->with(m::on(function ($argument) {
@@ -176,6 +186,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_a_custom_formatter_has_to_implement_the_required_interface_to_be_usable()
     {
         $this->mockKinesis()->shouldNotReceive('putRecord');
@@ -189,6 +200,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_data_pushed_to_kinesis_can_also_forward_some_context()
     {
         $this->mockKinesis()->shouldReceive('putRecord')->once()->with(m::on(function ($argument) {
@@ -201,6 +213,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_channel_specific_http_client_options_can_be_given()
     {
         $this->mockKinesisWith(function ($mock) {
@@ -226,6 +239,7 @@ class MonologKinesisTest extends TestCase
     }
 
     /** @define-env withoutDefaultCredentials */
+    #[DefineEnvironment('withoutDefaultCredentials')]
     public function test_batches_of_records_are_pushed_to_kinesis_in_one_call()
     {
         $this->mockKinesis()->shouldReceive('putRecords')->once()->with(m::on(function ($argument) {
