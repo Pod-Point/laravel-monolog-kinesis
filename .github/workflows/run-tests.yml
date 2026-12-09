@@ -34,6 +34,9 @@ jobs:
           - php: 8.3
             laravel: 12.*
             testbench: 10.*
+          - php: 8.3
+            laravel: 13.*
+            testbench: 11.*
         exclude:
           - php: 7.2
             laravel: 8.*
